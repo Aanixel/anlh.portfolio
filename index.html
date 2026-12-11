@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lê Hồng Ân, Game Designer</title>
+<meta name="claude:search" content="Trang portfolio của một game designer: hai game mobile đã phát hành trên Google Play, các prototype chơi được trên web, danh sách tài liệu thiết kế (GDD), kinh nghiệm, kỹ năng và liên hệ. Bố cục sáng trên nền họa tiết ô lưới và dấu cộng rất mờ, chữ đậm kiểu condensed, màu cam đất làm điểm nhấn, ảnh chụp màn hình game trong khung điện thoại, icon từng prototype. Giống một trang hồ sơ năng lực hay CV online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a designer's own portfolio, calm and exact, the games do the talking
+   IDEA a printed studio sheet: name set large, shipped work laid out as product panels, documents as an index
+   PICTURE the real game screens, shown in phone frames inside each game panel right under the name
+   COLOUR white ground, near-black ink, warm grey panels, the CV's burnt orange as the one accent
+   TYPE Barlow Condensed 700 for display (echoes the CV lettering) + Be Vietnam Pro for text
+   LAYOUT laptop: compact name band, then two game panels side by side; phone: name, games stacked, sections below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121314);
+--ink:light-dark(#16171a,#eeece8);
+--mute:light-dark(#5b5e64,#a4a7ad);
+--line:light-dark(#e5e2dd,#2b2d31);
+--panel:light-dark(#f4f2ee,#1b1d20);
+--acc:light-dark(#b9481f,#ec7a4f);
+--acc-ink:light-dark(#ffffff,#1a0d07);
+--band:light-dark(#16171a,#0b0c0d);
+--band-ink:#f2efe9;
+--ease:cubic-bezier(.22,1,.36,1);--pat:.055}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pat:.07}}
+:root[data-theme=dark]{--pat:.07}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+/* backdrop: faint pixel / plus / controller tile, tinted by --ink so it follows the theme */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ink);opacity:var(--pat);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M18 12v12M12 18h12'/%3E%3Crect x='78' y='22' width='5' height='5' fill='%23000' stroke='none'/%3E%3Crect x='84' y='22' width='5' height='5' fill='%23000' stroke='none' opacity='.5'/%3E%3Cpath d='M66 76h22a7 7 0 0 1 7 7v2a6 6 0 0 1-11 3l-1.5-1.5h-11L70 88a6 6 0 0 1-11-3v-2a7 7 0 0 1 7-7z'/%3E%3Cpath d='M66 81v5M63.5 83.5h5'/%3E%3Ccircle cx='84' cy='82' r='.8'/%3E%3Ccircle cx='87.5' cy='85' r='.8'/%3E%3Ccircle cx='24' cy='92' r='1.4' fill='%23000' stroke='none'/%3E%3Cpath d='M106 52l4 4M110 52l-4 4'/%3E%3C/svg%3E") 0 0/120px 120px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M18 12v12M12 18h12'/%3E%3Crect x='78' y='22' width='5' height='5' fill='%23000' stroke='none'/%3E%3Crect x='84' y='22' width='5' height='5' fill='%23000' stroke='none' opacity='.5'/%3E%3Cpath d='M66 76h22a7 7 0 0 1 7 7v2a6 6 0 0 1-11 3l-1.5-1.5h-11L70 88a6 6 0 0 1-11-3v-2a7 7 0 0 1 7-7z'/%3E%3Cpath d='M66 81v5M63.5 83.5h5'/%3E%3Ccircle cx='84' cy='82' r='.8'/%3E%3Ccircle cx='87.5' cy='85' r='.8'/%3E%3Ccircle cx='24' cy='92' r='1.4' fill='%23000' stroke='none'/%3E%3Cpath d='M106 52l4 4M110 52l-4 4'/%3E%3C/svg%3E") 0 0/120px 120px repeat}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:28px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;letter-spacing:.12em;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0;transition:color .25s var(--ease)}
+.nav nav a:hover{color:var(--ink)}
+@media(max-width:899px){.nav{position:static}.nav nav{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);white-space:nowrap;transition:transform .35s var(--ease),filter .25s var(--ease),background-color .25s var(--ease)}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{padding-block:clamp(36px,5vw,64px) clamp(28px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.name{font-size:clamp(64px,10vw,132px);line-height:.9;letter-spacing:-.02em}
+.role{margin-top:14px;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,32px);color:var(--acc)}
+.intro{font-size:17px;max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:10px}}
+
+/* games */
+.games{padding-top:0}
+.games .head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.games .head p{color:var(--mute)}
+.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:980px){.gamegrid{grid-template-columns:minmax(0,1fr)}}
+.game{background:var(--panel);border-radius:16px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:18px}
+.gtop{display:flex;gap:16px;align-items:center}
+.icon{width:72px;height:72px;border-radius:17px;flex:none;object-fit:cover}
+.gtop h3{font-size:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mute);white-space:nowrap}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.shot{flex:1 0 150px;max-width:190px;scroll-snap-align:start;border-radius:18px;border:5px solid #16171a;background:#16171a;overflow:hidden;transition:transform .5s var(--ease)}
+.shot:hover{transform:translateY(-4px)}
+.shot img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover}
+.gdesc{font-size:16px}
+.points{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.points li{padding-left:18px;position:relative;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--acc)}
+.gfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.gfoot p{font-size:14px;color:var(--mute)}
+.also{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 20px;border:1px solid var(--line);border-radius:12px}
+.also p{flex:1 1 320px;font-size:15px}
+.also a.more{font-weight:600;color:var(--acc);white-space:nowrap}
+
+/* prototypes */
+.protos{border-top:1px solid var(--line)}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.sechead p{color:var(--mute);max-width:60ch}
+@media(max-width:760px){.sechead{grid-template-columns:minmax(0,1fr)}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.proto{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--bg);transition:border-color .3s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
+.proto:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--ink) 45%,transparent)}
+.ptop{display:flex;gap:14px;align-items:center}
+.picon{width:64px;height:64px;border-radius:15px;flex:none;object-fit:cover;transition:transform .45s var(--ease)}
+.proto:hover .picon{transform:scale(1.05) rotate(-2deg)}
+.proto .go{transition:gap .35s var(--ease),color .25s var(--ease)}
+.proto:hover .go{gap:10px;color:var(--acc)}
+.proto .kind{font-size:14px;color:var(--acc);font-weight:600}
+.proto h3{font-size:28px}
+.proto p{font-size:15px}
+.proto .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.proto .go{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink)}
+
+/* docs */
+.docs{background:var(--panel)}
+.dgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+@media(max-width:560px){.dlist{grid-template-columns:minmax(0,1fr)}}
+.dlist li{border-bottom:1px solid var(--line)}
+.dlist a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-size:16px;text-decoration:none;transition:color .25s var(--ease),padding .35s var(--ease)}
+.dlist i,.dcol i{font-style:normal;color:var(--mute);display:inline-block;transition:transform .35s var(--ease),color .25s var(--ease)}
+.dlist a:hover{color:var(--acc);padding-left:6px}
+.dlist a:hover i,.dcol:hover i{color:var(--acc);transform:translate(2px,-2px)}
+.dcol{display:block;text-decoration:none;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .3s var(--ease),transform .45s var(--ease)}
+.dcol:hover{border-color:var(--acc);transform:translateY(-2px)}
+.dcol h3{font-size:24px;margin-bottom:4px}
+.dcol p{font-size:15px;color:var(--mute)}
+.dside{display:flex;flex-direction:column;gap:14px}
+.note{font-size:13px;color:var(--mute)}
+
+/* experience */
+.xgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.xgrid{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:24px 0 0;padding:0}
+.tl>li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.tl .when{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;color:var(--acc);white-space:nowrap}
+.tl h3{font-size:26px;margin-bottom:8px}
+.tl ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.tl ul a{color:var(--acc)}
+@media(max-width:520px){.tl>li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.side h3{font-size:24px;margin:28px 0 10px}
+.side h3:first-child{margin-top:24px}
+.side ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+.side ul.skills{list-style:none;padding:0;gap:9px}
+.skills li{display:flex;gap:10px;align-items:flex-start}
+.skills svg{width:18px;height:18px;flex:none;margin-top:3px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.edu{padding:16px 18px;border:1px solid var(--line);border-radius:12px}
+.edu b{display:block;font-size:17px}
+.edu p{font-size:15px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools .chip{font-size:14px;color:var(--ink)}
+.chip.tool{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;transition:border-color .3s var(--ease),transform .35s var(--ease)}
+.chip.tool svg{width:18px;height:18px;flex:none}
+.chip.tool:hover{border-color:var(--acc);transform:translateY(-1px)}
+
+/* contact */
+.contact{background:var(--band);color:var(--band-ink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(40px,6vw,72px)}
+.contact p.lead{margin-top:12px;color:#bdb8b0;max-width:46ch}
+.clist{display:grid;gap:2px}
+.clist a,.clist div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #34363a;text-decoration:none;font-size:17px}
+.clist span{color:#9d988f;font-size:14px;white-space:nowrap}
+.clist a:hover b{color:#ec7a4f}
+.clist b{font-weight:500;overflow-wrap:anywhere}
+footer{background:var(--band);color:#8c877f;font-size:13px;padding:0 0 28px}
+.clist a{transition:padding .35s var(--ease)}
+.clist a:hover{padding-left:6px}
+.clist b{transition:color .25s var(--ease)}
+/* entrance: a short rise on what is above the fold; content is never hidden (starts at partial opacity) */
+@keyframes rise{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .name,.hero .role,.hero .intro,.hero .actions,.facts,.games .head,.game{animation:rise .8s var(--ease) both}
+.hero .role{animation-delay:.06s}.hero .intro{animation-delay:.1s}.hero .actions{animation-delay:.16s}.facts{animation-delay:.22s}.games .head{animation-delay:.26s}.game{animation-delay:.3s}.game+.game{animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.proto:hover,.btn:hover,.shot:hover,.dcol:hover,.chip.tool:hover{transform:none}.proto:hover .picon{transform:none}.dlist a:hover,.clist a:hover{padding-left:0}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">AANIXEL</a>
+    <nav aria-label="Mục">
+      <a href="#games">Game</a>
+      <a href="#prototypes">Prototype</a>
+      <a href="#docs">Tài liệu</a>
+      <a href="#experience">Kinh nghiệm</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <a class="btn" href="https://canva.link/gw6wzbl4mq87yvm" target="_blank" rel="noopener">Xem CV</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="name">Lê Hồng Ân</h1>
+      <p class="role">Game Designer</p>
+    </div>
+    <div>
+      <p class="intro">Yêu game và muốn tạo ra những tựa game hay bằng óc sáng tạo và con mắt tinh tường. Có thói quen quan sát, phân tích cơ chế game một cách logic khi chơi, nhớ chi tiết tốt, biết suy luận từ mô tả mơ hồ và tổng hợp thông tin. Sẵn sàng học hỏi, nhận phản hồi và phối hợp với đồng đội để thiết kế gameplay cuốn hút, hệ thống tiến trình và trải nghiệm người chơi tốt.</p>
+      <div class="actions">
+        <a class="btn fill" href="#games">Xem game đã làm</a>
+        <a class="btn" href="mailto:anlh.main@gmail.com">anlh.main@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>2</b><span>game tự phát hành trên Google Play</span></div>
+      <div><b>7</b><span>prototype chơi được trên web</span></div>
+      <div><b>10</b><span>bản GDD</span></div>
+      <div><b>7.0</b><span>IELTS</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band games" id="games">
+  <div class="wrap">
+    <div class="head">
+      <h2>Game đã phát hành</h2>
+      <p>Dự án cá nhân, phát triển và phát hành dưới tên nhà phát triển Aanixel.</p>
+    </div>
+    <div class="gamegrid">
+
+      <article class="game">
+        <div class="gtop">
+          <img class="icon" src="img/hp-icon.webp" alt="Biểu tượng Hide &amp; Purr" width="72" height="72">
+          <div>
+            <h3>Hide &amp; Purr: Cat Box Puzzle</h3>
+            <div class="chips"><span class="chip">Puzzle</span><span class="chip">Android</span><span class="chip">Mọi lứa tuổi</span></div>
+          </div>
+        </div>
+        <div class="shots" style="--r:380/675">
+          <div class="shot"><img src="img/hp-level72.webp" alt="Màn 72: bàn cờ trượt mèo vào hộp" width="380" height="675" loading="lazy"></div>
+          <div class="shot"><img src="img/hp-level126.webp" alt="Màn 126 với chướng ngại mới" width="380" height="675" loading="lazy"></div>
+          <div class="shot"><img src="img/hp-memories.webp" alt="Màn hoàn thành với ảnh polaroid kỷ niệm" width="380" height="675" loading="lazy"></div>
+        </div>
+        <p class="gdesc">Trượt năm chú mèo trên bàn cờ để đưa từng bé về đúng chiếc hộp của mình. Dễ bắt đầu, càng lên cao càng phải tính nước kỹ.</p>
+        <ul class="points">
+          <li>200 màn thiết kế tay, chia thành 10 khu vực; mỗi khu có chướng ngại mới và kết thúc bằng một màn Boxx đặc biệt.</li>
+          <li>Năm chú mèo có tính cách riêng. Kiếm cá để mở mũ, vòng cổ, giường và đồ chơi cho mèo trong Hideout.</li>
+          <li>Hoàn thành mỗi khu vực được một tấm ảnh polaroid kỷ niệm.</li>
+          <li>Bảng xếp hạng qua Google Play Games theo số sao và số bước, quà hằng ngày.</li>
+        </ul>
+        <div class="gfoot">
+          <p>Cập nhật gần nhất 6/12/2026</p>
+          <a class="btn fill" href="https://play.google.com/store/apps/details?id=com.aanixel.hideandpurr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6L21 12.6c.4-.3.4-.9 0-1.2L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="gtop">
+          <img class="icon" src="img/ux-icon.webp" alt="Biểu tượng UrXFate" width="72" height="72">
+          <div>
+            <h3>UrXFate: Life Simulator</h3>
+            <div class="chips"><span class="chip">Mô phỏng cuộc đời</span><span class="chip">Android</span></div>
+          </div>
+        </div>
+        <div class="shots" style="--r:304/675">
+          <div class="shot"><img src="img/ux-age9.webp" alt="Năm 9 tuổi ở Bangladesh: thẻ sự kiện mùa gặt với hai lựa chọn" width="304" height="675" loading="lazy"></div>
+          <div class="shot"><img src="img/ux-age18.webp" alt="Năm 18 tuổi ở Mỹ: thẻ chọn cách ôn thi SAT" width="304" height="675" loading="lazy"></div>
+          <div class="shot"><img src="img/ux-summary.webp" alt="Màn tổng kết cuộc đời với văn bia và kết cục" width="304" height="675" loading="lazy"></div>
+        </div>
+        <p class="gdesc">Bạn sinh ra ở một quốc gia có thật, trong một gia đình và mức thu nhập ngẫu nhiên, rồi sống từng năm một. Mỗi năm là một dòng kể hoặc một thẻ sự kiện; lựa chọn của bạn làm thay đổi năm chỉ số sức khỏe, hạnh phúc, trí tuệ, xã hội và ý chí.</p>
+        <ul class="points">
+          <li>Một số thẻ có ghi chú Dữ liệu lấy từ thống kê thật của quốc gia (World Bank và các nguồn tương tự).</li>
+          <li>Chế độ Auto tự chọn theo con người nhân vật đã trở thành, người chơi định hướng bằng Fate Threads.</li>
+          <li>Nhánh số phận hiếm Cơn sốt Đỏ: dẫn một nhóm nhỏ qua tám mùa dịch hư cấu rồi tái thiết, có nhiều kết cục.</li>
+          <li>Tiếng Việt và tiếng Anh, chơi offline, không cần tài khoản.</li>
+        </ul>
+        <div class="gfoot">
+          <p>Cập nhật gần nhất 30/11/2026</p>
+          <a class="btn fill" href="https://play.google.com/store/apps/details?id=com.aanixel.urxfate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6L21 12.6c.4-.3.4-.9 0-1.2L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="also">
+      <p>Ngoài hai dự án cá nhân, Ân đã tham gia vào quá trình phát triển <b>Kitchen Together 2</b> của Playcoo.net, game nấu ăn nhiều người chơi với hơn 100 nghìn lượt tải trên Google Play.</p>
+      <a class="more" href="https://play.google.com/store/apps/details?id=com.kitchentogether&amp;hl=en" target="_blank" rel="noopener">Xem Kitchen Together 2</a>
+    </div>
+  </div>
+</section>
+
+<section class="band protos" id="prototypes">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Prototype chơi được trên web</h2>
+      <p>Các case study được dựng thành bản chơi thử để kiểm chứng ý tưởng gameplay. Mỗi dự án có GDD đi kèm trong mục tài liệu bên dưới.</p>
+    </div>
+    <div class="pgrid">
+      <a class="proto" href="https://eco-pulse-v3.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-eco.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Puzzle hệ sinh thái</span>
+        <h3>Eco Pulse</h3></div></div>
+        <p>Mười khu vườn, mỗi lần chạm kéo theo một chuỗi thay đổi: nước chảy theo kênh, cây và bụi đổ bóng xuống ô bên dưới, lửa lan thêm một bước. Người chơi dẫn nước tới cây đích mà không để lửa và bùn chạm tới.</p>
+        <div class="tags"><span class="chip">Nước và bùn</span><span class="chip">Ánh sáng, bóng che</span><span class="chip">Lửa lan theo lượt</span><span class="chip">Gợi ý sau 2 lần thua</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+      <a class="proto" href="https://bloom-order.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-bloom.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Puzzle sắp thứ tự</span>
+        <h3>Bloom Order</h3></div></div>
+        <p>Chăm một khu vườn nhỏ bằng cách làm đúng thứ tự. Không đếm giờ, thử lại không giới hạn, có hoàn tác, để người chơi thong thả quan sát và thử nhiều cách.</p>
+        <div class="tags"><span class="chip">12 khu vườn</span><span class="chip">Không timer</span><span class="chip">Hoàn tác, chơi lại</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+      <a class="proto" href="https://cant-stop-the-slime.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-slime.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Sinh tồn trong hầm ngục</span>
+        <h3>Can’t Stop the Slime</h3></div></div>
+        <p>Chú slime tự di chuyển và tự ăn để giữ máu, người chơi chạm để hỗ trợ. Dùng ngọc để nâng cấp, hạ boss để xuống tầng sâu hơn qua từng lượt chơi.</p>
+        <div class="tags"><span class="chip">Máu tụt theo thời gian</span><span class="chip">Ngọc và nâng cấp</span><span class="chip">Boss theo tầng</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+      <a class="proto" href="https://rotreasure.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-rot.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Puzzle không gian 3D</span>
+        <h3>RoTreasure</h3></div></div>
+        <p>Gỡ sợi xích quấn quanh rương báu bằng cách xoay, lật và vặn rương ở mép. Thước lực căng cho biết xích đang chặt hay lỏng, để người chơi tìm đúng nhịp tháo.</p>
+        <div class="tags"><span class="chip">Xoay, lật, vặn</span><span class="chip">Thước lực căng</span><span class="chip">Three.js</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+      <a class="proto" href="https://train-ranger.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-train.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Ngắm bắn trên toa tàu</span>
+        <h3>Train Ranger II</h3></div></div>
+        <p>Giữ và kéo trong toa tàu để ngắm, súng tự bắn và tự thay đạn. Một thử nghiệm điều khiển bằng cảm ứng gọn cho màn hình điện thoại.</p>
+        <div class="tags"><span class="chip">Giữ và kéo để ngắm</span><span class="chip">Tự bắn, tự thay đạn</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+      <a class="proto" href="https://box-bandits.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-box.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Puzzle trượt theo lượt</span>
+        <h3>Box Bandits</h3></div></div>
+        <p>Dẫn những chú mèo nghịch ngợm vào hộp bằng cách thả chúng trượt vào từ mép bàn. Mèo chỉ dừng khi có vật chặn, nên chú mèo đặt trước có thể làm điểm chặn tạm cho chú sau, còn thứ tự màu của mèo luôn cố định.</p>
+        <div class="tags"><span class="chip">Trượt từ mép bàn</span><span class="chip">Cổng và nút bấm</span><span class="chip">Hộp ngủ</span><span class="chip">Hoàn tác miễn phí</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+      <a class="proto" href="https://catttt-app.netlify.app" target="_blank" rel="noopener">
+        <div class="ptop"><img class="picon" src="img/p-cat.webp" alt="" width="64" height="64" loading="lazy"><div><span class="kind">Puzzle không gian</span>
+        <h3>Catttt</h3></div></div>
+        <p>Kéo đầu một chú mèo mềm qua từng ô để ăn hết cá rồi chui vào hộp. Thân mèo dài thêm sau mỗi bước còn đuôi đứng yên, nên đường vừa đi trở thành chướng ngại cho các bước sau.</p>
+        <div class="tags"><span class="chip">Kéo bằng một ngón</span><span class="chip">Thân dài ra theo bước</span><span class="chip">Màn hình dọc</span></div>
+        <span class="go">Chơi thử ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band docs" id="docs">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Tài liệu thiết kế</h2>
+      <p>GDD dạng PDF cho từng dự án, cùng các bài case study phân tích. Tất cả nằm trong thư mục Google Drive chia sẻ công khai.</p>
+    </div>
+    <div class="dgrid">
+      <ul class="dlist" aria-label="GDD từng dự án, mở file PDF">
+        <li><a href="https://drive.google.com/file/d/1a-Wxfee6UXQt8W94y67iXYFx4aj2IWCf/view" target="_blank" rel="noopener">Bloom Order<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1N-7n0WrWVZlq0RHjkeinV47RFHHwWeh8/view" target="_blank" rel="noopener">Bloom Quest<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1Wsz3Q2KN5gWJ_P7Mjy2aHJW3YBlWkqkF/view" target="_blank" rel="noopener">Box Bandits<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1jz_cWQtdK8wt60wYL_V5bE3WbEXzwETG/view" target="_blank" rel="noopener">Can’t Stop the Slime<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1HZfYy8yDX7sHSpqQQBTPxudB3sI-RCKD/view" target="_blank" rel="noopener">Catttt<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1dBDhtPqDIrehlKLOKQS4QD2qEEv6vfqr/view" target="_blank" rel="noopener">Eco Pulse<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1mHN1WzfLiYOK1UyZB86kz6qCuyLMACIz/view" target="_blank" rel="noopener">Just A Plant<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1qh7ibM9bWtvjRngBsQyvSNzZxWEZdVZd/view" target="_blank" rel="noopener">RoTreasure<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1oa5oIErHsN0dJFCObzoU2rEXRpGyYYDk/view" target="_blank" rel="noopener">Stretch the Strands<i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://drive.google.com/file/d/1MF5X0KHOKiiSa7L8fy0tUfiOJooy4VjG/view" target="_blank" rel="noopener">Train Ranger<i aria-hidden="true">↗</i></a></li>
+      </ul>
+      <div class="dside">
+        <a class="dcol" href="https://drive.google.com/drive/folders/1HN08fmvk6628avYRWxIVhK5_Osn4sVg3?usp=drive_link" target="_blank" rel="noopener">
+          <h3>Thư mục GDD <i aria-hidden="true">↗</i></h3>
+          <p>Cả 10 bản trong một thư mục, mở được không cần đăng nhập.</p>
+        </a>
+        <a class="dcol" href="https://drive.google.com/drive/folders/1ZbT92FyJekPc1Ze3WEN5ZjBBCqQ8e2h-" target="_blank" rel="noopener">
+          <h3>Case study <i aria-hidden="true">↗</i></h3>
+          <p>Heavy Weapon Remake, IndieZ, Loop Sort, kèm video quay màn hình.</p>
+        </a>
+        <a class="dcol" href="https://docs.google.com/spreadsheets/d/1f35CCtWqBcd9qzXDuuewEtCZyogLo22y_Wciu4sOa6k/edit?usp=drive_link" target="_blank" rel="noopener">
+          <h3>Bảng prototype <i aria-hidden="true">↗</i></h3>
+          <p>Bảng tổng hợp icon và link chơi thử của từng prototype.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap xgrid">
+    <div>
+      <h2>Kinh nghiệm</h2>
+      <ol class="tl">
+        <li>
+          <div class="when">2025 – nay</div>
+          <div>
+            <h3>Học hỏi và nâng cao kỹ năng</h3>
+            <ul>
+              <li>Chơi và phân tích nhiều thể loại game (Puzzle, Casual, Strategy…) để hiểu cách game giữ chân người chơi.</li>
+              <li>Tham gia vào quá trình phát triển <a href="https://play.google.com/store/apps/details?id=com.kitchentogether&amp;hl=en" target="_blank" rel="noopener">Kitchen Together 2</a>.</li>
+              <li>Thực hiện các case study: Eco Pulse, Bloom Order, Can’t Stop the Slime, RoTreasure, Train Ranger…</li>
+              <li>Phát triển và phát hành dự án cá nhân: <a href="https://play.google.com/store/apps/details?id=com.aanixel.hideandpurr" target="_blank" rel="noopener">Hide &amp; Purr</a>, <a href="https://play.google.com/store/apps/details?id=com.aanixel.urxfate" target="_blank" rel="noopener">UrXFate</a>.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">2017 – nay</div>
+          <div>
+            <h3>Quản trị viên, Cộng Đồng Game Cũ Việt</h3>
+            <ul>
+              <li>Quản trị cộng đồng hơn 7.000 thành viên đam mê game offline thời xưa, cùng nhau tìm lại những tựa game thất lạc.</li>
+              <li>Rèn kỹ năng quan sát chi tiết và nhận diện game qua những đặc điểm người chơi còn nhớ.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <aside class="side">
+      <h3>Học vấn</h3>
+      <div class="edu">
+        <b>FPT Polytechnic</b>
+        <p>Ngành Thiết kế đồ họa, chuyên ngành Kỹ xảo và Quảng cáo</p>
+        <p>IELTS 7.0</p>
+      </div>
+      <h3>Kỹ năng</h3>
+      <ul class="skills">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Phân tích game: core loop, progression, retention.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quan sát hành vi người chơi và rút ra nhận xét.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><span>Tổng hợp thông tin, tư duy logic.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Viết mô tả ngắn gọn, rõ ràng.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg><span>Dùng AI một cách thông minh, hiệu quả.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span>Thích nghi nhanh, học kiến thức mới nhanh.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8"/></svg><span>Chủ động tiếp thu feedback và cải thiện.</span></li>
+      </ul>
+      <h3>Công cụ</h3>
+      <div class="tools"><span class="chip tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path fill="#87CEAC" d="M14 2v6h6z"/><path fill="#fff" d="M7.5 11h9v7h-9zm1.3 1.2v1.6h2.6v-1.6zm3.8 0v1.6h2.6v-1.6zm-3.8 2.8v1.8h2.6V15zm3.8 0v1.8h2.6V15z"/></svg>Google Sheets</span><span class="chip tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path fill="#A1C2FA" d="M14 2v6h6z"/><path fill="#fff" d="M8 11.5h8v1.3H8zm0 2.6h8v1.3H8zm0 2.6h5.5V18H8z"/></svg>Google Docs</span><span class="chip tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F24E1E" d="M8.5 2h3.5v6.6H8.5a3.3 3.3 0 0 1 0-6.6z"/><path fill="#FF7262" d="M12 2h3.5a3.3 3.3 0 0 1 0 6.6H12z"/><path fill="#A259FF" d="M8.5 8.6H12v6.6H8.5a3.3 3.3 0 0 1 0-6.6z"/><circle fill="#1ABCFE" cx="15.5" cy="11.9" r="3.3"/><path fill="#0ACF83" d="M8.5 15.2H12v3.5a3.3 3.3 0 1 1-3.5-3.5z"/></svg>Figma</span><span class="chip tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA7600" d="M13.6 4.2 22 10.4a.9.9 0 0 1-1 1.4l-2.2-1.6a7.6 7.6 0 1 1-12.4 4.6H3.1a1 1 0 0 1-.7-1.7l5.4-.1-5-3.7a.9.9 0 0 1 1-1.5l5.4 4 .1-.1-2.6-2a.9.9 0 0 1 .9-1.5l8.8 6.4z"/><circle fill="#fff" cx="13.4" cy="14.6" r="4.4"/><circle fill="#265787" cx="13.4" cy="14.6" r="2.6"/></svg>Blender</span><span class="chip tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" fill="currentColor"/><path fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linejoin="round" d="M6 8.5h7.5l-3 3.5 3 3.5H6M13.5 8.5H18v7h-4.5"/></svg>CapCut</span><span class="chip tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M12 2.5l1.1 6.4 4.6-4.6-3 5.8 6.4-1-5.8 3 5.8 3-6.4-1 3 5.8-4.6-4.6L12 21.5l-1.1-6.4-4.6 4.6 3-5.8-6.4 1 5.8-3-5.8-3 6.4 1-3-5.8 4.6 4.6z"/></svg>Claude</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Liên hệ</h2>
+      <p class="lead">Trao đổi về dự án hoặc vị trí Game Designer qua email hoặc điện thoại.</p>
+    </div>
+    <div class="clist">
+      <a href="mailto:anlh.main@gmail.com"><b>anlh.main@gmail.com</b><span>Email</span></a>
+      <a href="tel:+84349887277"><b>0349 887 277</b><span>Điện thoại</span></a>
+      <div><b>TP. Hồ Chí Minh</b><span>Nơi ở</span></div>
+      <a href="https://canva.link/gw6wzbl4mq87yvm" target="_blank" rel="noopener"><b>CV đầy đủ</b><span>Canva ↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Lê Hồng Ân</div></footer>
+</body>
+</html>
