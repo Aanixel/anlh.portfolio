@@ -63,16 +63,22 @@ p{margin:0}
 
 /* hero */
 .hero{padding-block:clamp(36px,5vw,64px) clamp(28px,3vw,40px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,28vw,360px);gap:clamp(32px,6vw,96px);align-items:center}
+.hero .intro{margin-top:clamp(20px,2.4vw,28px)}
+.photo{position:relative;isolation:isolate;margin:0;justify-self:end;width:100%}
+.photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--acc);border-radius:12px;z-index:-1}
+.photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--panel)}
 .name{font-size:clamp(64px,10vw,132px);line-height:.9;letter-spacing:-.02em}
 .role{margin-top:14px;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,32px);color:var(--acc)}
 .intro{font-size:17px;max-width:62ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
-.facts div{padding:14px 12px 0 0}
-.facts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
-.facts span{font-size:14px;color:var(--mute)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:10px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,48px);border-block:1px solid var(--line)}
+.facts div{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:16px 12px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;line-height:1;color:var(--ink)}
+.facts span{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+@media(max-width:520px){.facts div{flex-direction:column;align-items:center;gap:4px}}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.photo{order:-1;justify-self:start;max-width:min(300px,72vw)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* games */
 .games{padding-top:0}
@@ -179,7 +185,7 @@ footer{background:var(--band);color:#8c877f;font-size:13px;padding:0 0 28px}
 .clist b{transition:color .25s var(--ease)}
 /* entrance: a short rise on what is above the fold; content is never hidden (starts at partial opacity) */
 @keyframes rise{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero .name,.hero .role,.hero .intro,.hero .actions,.facts,.games .head,.game{animation:rise .8s var(--ease) both}
+.hero .photo,.hero .name,.hero .role,.hero .intro,.hero .actions,.facts,.games .head,.game{animation:rise .8s var(--ease) both}
 .hero .role{animation-delay:.06s}.hero .intro{animation-delay:.1s}.hero .actions{animation-delay:.16s}.facts{animation-delay:.22s}.games .head{animation-delay:.26s}.game{animation-delay:.3s}.game+.game{animation-delay:.36s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.proto:hover,.btn:hover,.shot:hover,.dcol:hover,.chip.tool:hover{transform:none}.proto:hover .picon{transform:none}.dlist a:hover,.clist a:hover{padding-left:0}}
 </style>
@@ -202,24 +208,25 @@ footer{background:var(--band);color:#8c877f;font-size:13px;padding:0 0 28px}
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap top">
     <div>
       <h1 class="name">Lê Hồng Ân</h1>
       <p class="role">Game Designer</p>
-    </div>
-    <div>
       <p class="intro">Yêu game và muốn tạo ra những tựa game hay bằng óc sáng tạo và con mắt tinh tường. Có thói quen quan sát, phân tích cơ chế game một cách logic khi chơi, nhớ chi tiết tốt, biết suy luận từ mô tả mơ hồ và tổng hợp thông tin. Sẵn sàng học hỏi, nhận phản hồi và phối hợp với đồng đội để thiết kế gameplay cuốn hút, hệ thống tiến trình và trải nghiệm người chơi tốt.</p>
       <div class="actions">
         <a class="btn fill" href="#games">Xem game đã làm</a>
         <a class="btn" href="mailto:anlh.main@gmail.com">anlh.main@gmail.com</a>
       </div>
     </div>
+    <figure class="photo">
+      <img src="img/portrait.webp" alt="Ảnh chân dung Lê Hồng Ân" width="560" height="700" fetchpriority="high">
+    </figure>
   </div>
   <div class="wrap">
     <div class="facts">
-      <div><b>2</b><span>game tự phát hành trên Google Play</span></div>
-      <div><b>7</b><span>prototype chơi được trên web</span></div>
-      <div><b>10</b><span>bản GDD</span></div>
+      <div><b>2</b><span>Game phát hành</span></div>
+      <div><b>7</b><span>Prototype web</span></div>
+      <div><b>10</b><span>Bản GDD</span></div>
       <div><b>7.0</b><span>IELTS</span></div>
     </div>
   </div>
